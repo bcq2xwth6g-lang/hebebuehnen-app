@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bühnen" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Hebebühnen Auslastung</title>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Hebebühnen</h1>
+      <p id="todayLabel"></p>
+    </div>
+    <button id="exportBtn" class="ghost">Export</button>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Neue Belegung</h2>
+      <form id="jobForm" class="grid">
+        <input id="plate" placeholder="Kennzeichen / Fahrzeug" required />
+        <input id="order" placeholder="Auftrag / Hinweis" />
+        <input id="mechanic" placeholder="Mechaniker" />
+        <select id="lift"></select>
+        <button type="submit">Auf Bühne setzen</button>
+      </form>
+    </section>
+
+    <section class="tabs">
+      <button data-tab="overview" class="active">Übersicht</button>
+      <button data-tab="stats">Statistik</button>
+      <button data-tab="settings">Setup</button>
+    </section>
+
+    <section id="overview" class="tab active">
+      <div id="liftCards" class="cards"></div>
+    </section>
+
+    <section id="stats" class="tab">
+      <div class="statsControls">
+        <button id="dayStats" class="active">Heute</button>
+        <button id="weekStats">7 Tage</button>
+      </div>
+      <div id="statsBox" class="stats"></div>
+    </section>
+
+    <section id="settings" class="tab">
+      <div class="panel">
+        <h2>Hebebühnen anlegen</h2>
+        <form id="liftForm" class="row">
+          <input id="liftName" placeholder="z.B. Bühne 5" />
+          <button type="submit">Hinzufügen</button>
+        </form>
+        <div id="liftList"></div>
+      </div>
+      <div class="panel dangerZone">
+        <h2>Daten</h2>
+        <button id="resetBtn" class="danger">Alles löschen</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
